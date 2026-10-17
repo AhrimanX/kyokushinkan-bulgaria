@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Българска Федерация Киокушин-кан</title>
 
-<meta name="description" content="Официален сайт на Българска Федерация Киокушин-кан — новини, спортен календар, контакти и история на федерацията.">
+<meta name="description" content="Официален сайт на Българска Федерация Киокушин-кан — новини, спортен календар, клубове, контакти и история на федерацията.">
 <meta property="og:title" content="Българска Федерация Киокушин-кан">
 <meta property="og:description" content="Духът на Будо. Силата на Осу. Единството на Киокушин.">
 <meta property="og:type" content="website">
@@ -131,10 +131,12 @@
 
   .nav-menu {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(6, 1fr);   /* 5 links: 3 on top, 2 below */
     gap: 6px;
     align-items: center;
   }
+  .nav-menu a:nth-child(-n+3) { grid-column: span 2; }
+  .nav-menu a:nth-child(n+4)  { grid-column: span 3; }
 
   .nav-menu a {
     font-family: 'Oswald', sans-serif;
@@ -482,6 +484,112 @@
     line-height: 1.5;
   }
 
+  .cal-month-block { scroll-margin-top: calc(var(--nav-h) + 12px); }
+  .cal-month-block.is-past .cal-month-label { opacity: 0.45; }
+  .cal-card.is-past { opacity: 0.45; }
+  .cal-card.is-past:hover { opacity: 0.8; }
+  .cal-card.is-next {
+    border-color: var(--gold);
+    background: rgba(247,231,195,0.1);
+    box-shadow: 0 0 0 1px rgba(247,231,195,0.25);
+  }
+  .cal-badge {
+    align-self: flex-start;
+    font-family: 'Oswald', sans-serif;
+    font-size: 10px; font-weight: 600;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--navy); background: var(--gold);
+    padding: 3px 10px; border-radius: 999px;
+  }
+  .cal-note {
+    text-align: center; font-size: 17px;
+    color: rgba(255,255,255,0.75);
+    padding: 20px; border: 1px dashed rgba(247,231,195,0.3);
+    border-radius: 10px;
+  }
+
+  /* ---------- Clubs ---------- */
+  .clubs-grid {
+    display: flex; flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+  }
+
+  .club-card {
+    flex: 0 1 calc((100% - 40px) / 3);
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.09);
+    border-radius: 12px;
+    padding: 24px 22px;
+    display: flex; flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 8px;
+    transition: border-color 0.25s var(--ease), background 0.25s var(--ease);
+  }
+  .club-card:hover {
+    border-color: rgba(247,231,195,0.3);
+    background: rgba(255,255,255,0.07);
+  }
+
+  .club-city {
+    font-family: 'Oswald', sans-serif;
+    font-size: 11px; font-weight: 500;
+    letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .club-name {
+    font-family: 'Oswald', sans-serif;
+    font-size: 20px; font-weight: 600; line-height: 1.2;
+    letter-spacing: 0.02em;
+    color: var(--white);
+  }
+
+  .club-person {
+    font-size: 17px; line-height: 1.5;
+    color: rgba(255,255,255,0.85);
+  }
+
+  .club-addr {
+    font-size: 15px; line-height: 1.5;
+    color: rgba(255,255,255,0.65);
+  }
+
+  .club-phone {
+    margin-top: auto;
+    align-self: stretch;
+    display: flex; align-items: center; justify-content: center;
+    min-height: 44px;                      /* comfortable tap target */
+    padding: 8px 14px;
+    font-family: 'Oswald', sans-serif;
+    font-size: 15px; font-weight: 500; letter-spacing: 0.08em;
+    color: var(--gold);
+    text-decoration: none;
+    background: rgba(247,231,195,0.06);
+    border: 1px solid rgba(247,231,195,0.25);
+    border-radius: 8px;
+    transition: background 0.25s var(--ease), border-color 0.25s var(--ease);
+  }
+  .club-phone:hover { background: rgba(247,231,195,0.14); border-color: var(--gold); }
+  .club-phone:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+  .club-map {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 36px; padding: 4px 8px;
+    font-family: 'Oswald', sans-serif;
+    font-size: 12px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--gold); text-decoration: none;
+    border-bottom: 1px solid rgba(247,231,195,0.3);
+  }
+  .club-map:hover { border-color: var(--gold); }
+  .club-map:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+
+  @media (max-width: 900px) {
+    .club-card { flex-basis: calc((100% - 20px) / 2); }
+  }
+
   /* ---------- Contacts ---------- */
   .contacts-grid {
     display: grid;
@@ -721,6 +829,9 @@
       padding-bottom: 6px;
       order: 3;
     }
+    .nav-menu { grid-template-columns: 1fr 1fr; }
+    .nav-menu a:nth-child(n) { grid-column: auto; }
+    .nav-menu a:last-child:nth-child(odd) { grid-column: 1 / -1; }
     .nav-menu a { font-size: 13px; padding: 8px 12px; }
 
     .section-inner { padding: 40px 18px 72px; }
@@ -736,6 +847,8 @@
     .news-date { justify-self: center; }
 
     .contacts-grid { grid-template-columns: 1fr; }
+
+    .club-card { flex-basis: 100%; padding: 22px 18px; }
 
     .socials-row { grid-template-columns: repeat(2, 1fr); }
 
@@ -767,7 +880,7 @@
 <nav id="sitenav" aria-label="Основна навигация" data-i18n-aria="nav-aria">
   <div class="nav-top">
     <a class="nav-logo" href="#home" id="logoBtn" role="button">
-      <img src="https://i.ibb.co/kgmz2QJw/remix1-no-bckgrnd.png" alt="Лого на БФК">
+      <img src="https://i.ibb.co/kgmz2QJw/remix1-no-bckgrnd.png" alt="Лого на БФК" data-i18n-alt="logo-alt">
       <span class="nav-title">
         <span class="nav-title-line1" data-i18n="nav-title-line1">Българска Федерация</span>
         <span class="nav-title-line2" data-i18n="nav-title-line2">Киокушин-кан</span>
@@ -775,12 +888,13 @@
     </a>
     <div class="nav-spacer"></div>
     <div class="nav-menu" id="navmenu">
+      <a href="#clubs"    role="button" data-s="clubs"    data-i18n="nav-clubs">Клубове</a>
       <a href="#news"     role="button" data-s="news"     data-i18n="nav-news">Новини</a>
       <a href="#calendar" role="button" data-s="calendar" data-i18n="nav-calendar">Календар</a>
-      <a href="#contacts" role="button" data-s="contacts" data-i18n="nav-contacts">Контакти</a>
       <a href="#history"  role="button" data-s="history"  data-i18n="nav-history">История</a>
+      <a href="#contacts" role="button" data-s="contacts" data-i18n="nav-contacts">Контакти</a>
     </div>
-    <div class="lang-toggle" id="langToggle" role="group" aria-label="Избор на език">
+    <div class="lang-toggle" id="langToggle" role="group" aria-label="Избор на език" data-i18n-aria="lang-aria">
       <button type="button" id="btnBG" class="lang-active" aria-pressed="true"  lang="bg" data-lang="bg">БГ</button>
       <button type="button" id="btnEN" aria-pressed="false" lang="en" data-lang="en">EN</button>
     </div>
@@ -803,6 +917,19 @@
 </section>
 
 <main id="main-content" tabindex="-1">
+
+  <!-- ============ КЛУБОВЕ ============ -->
+  <div class="section" id="clubs">
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="section-eyebrow" data-i18n="clubs-eyebrow">Нашите клубове</div>
+        <h2 class="section-title" data-i18n="clubs-title">Клубове</h2>
+        <div class="section-rule" aria-hidden="true"></div>
+      </div>
+
+      <div class="clubs-grid" id="clubs-grid" aria-label="Списък с клубове" data-i18n-aria="clubs-aria"></div>
+    </div>
+  </div>
 
   <!-- ============ НОВИНИ ============ -->
   <div class="section" id="news">
@@ -959,6 +1086,55 @@
     </div>
   </div>
 
+  <!-- ============ ИСТОРИЯ ============ -->
+  <div class="section" id="history">
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="section-eyebrow" data-i18n="history-eyebrow">Корени и традиция</div>
+        <h2 class="section-title" data-i18n="history-title">История</h2>
+        <div class="section-rule" aria-hidden="true"></div>
+      </div>
+
+      <div class="history-timeline">
+
+        <div class="history-part">
+          <div class="history-part-title" data-i18n="hist-part1-title">Сосай Масутацу Ояма — основателят на Киокушин</div>
+          <div class="history-photo" data-i18n="hist-photo-1">Снимка: Масутацу Ояма</div>
+          <p data-i18n-html="hist-1-p1">„Сосай“ (Основател) Ояма е роден в Корея през 1923 г. и става основател на най-известния и разпространен в света стил карате. От 9-годишна възраст учи китайско Кенпо в Манчурия и по-късно практикува Джудо и бокс. Това го кара да започне да практикува окинавско карате, което в основата си служи като трамплин за създаването на негов собствен стил – Киокушин или „Върховната истина“. Когато става на 20 години Ояма вече е получил 4-ти дан по окинавско карате и също придобива 4-ти дан в Джудо.</p>
+          <p data-i18n-html="hist-1-p2">Между многото си постижения, може би най-известното е въвеждането на „тамешивари“ или чупене на камък. Ояма доказва, че чрез здрави тренировки той може да направи ръцете си мощни като чук. Тази невероятна сила той пренася директно в неговата теория на бойно карате, заключавайки, че ако някой може да чупи камъни, то също и човешките кости биха се чупили при неговите удари. Голям негов принос към карате изобщо е въвеждането и популяризирането на бойната форма в пълен контакт.</p>
+          <p data-i18n-html="hist-1-p3">Ояма печели най-големия турнир в Япония, спонсориран от окинавското Шотокан карате. Той често бива санкциониран за това, че се бие прекалено твърдо, което води до чести контузии на неговите опоненти. Все пак, Ояма вярва, че карате е бойно изкуство и без да се стигне до неговите крайности, човек никога не би разбрал истинския духовен потенциал на карате.</p>
+          <p data-i18n-html="hist-1-p4">Раздразнен от обществената опозиция срещу растящата му сила, на 23 години се оттегля в далечно място в планините с амбицията да тренира повече часове дневно отколкото прекарва в сън, за три години. През този период той тренира като удря планински дървета с голи юмруци, докато те изсъхват и умират. Повдига двойно по-голяма тежест от неговите килограми стотици пъти дневно, медитира под леденостудени водопади, а през нощта се бори с демоните на острия студ и изолацията.</p>
+          <p data-i18n-html="hist-1-p5">На 27 години, убеден, че не би могъл да намери друг боец в Япония, който да му съперничи, Ояма поставя началото на своите известни борби с бикове, за да докаже силата си. В един прочут двубой пред камера, той се борил с бик на плажа в продължение на 45 минути. Накрая бикът се изморил, а Ояма отрязал един от роговете му с неговия „шуто“.</p>
+          <p data-i18n-html="hist-1-p6">Мас Ояма открива своето първо доджо в Икебукуро, Токио на 30 години и го нарича „Ояма Доджо“. Тук той прилага всичко научено от различните стилове и създава нов стил карате, който нарича Киокушин. През 1964 г., ново доджо в Икебукуро става световния щаб на Международната Карате Организация Киокушинкайкан, която има над 12 милиона члена в 133 страни по времето, когато той си отива от този свят на 26 април 1994 г.</p>
+        </div>
+
+        <div class="history-part">
+          <div class="history-part-title" data-i18n="hist-part2-title">„Канчо“ Хацуо Рояма и Киокушин-кан</div>
+          <div class="history-photo" data-i18n="hist-photo-2">Снимка: Хацуо Рояма</div>
+          <p data-i18n-html="hist-2-p1">„Канчо“ (Председател) Хацуо Рояма е роден в Сайтама, на север от Токио, през 1948 г. Вдъхновен от бумът в популярността на известни бойци и борци, той отива в Икебукуро на 15-годишна възраст и се присъединява към легендарното „Ояма Доджо“. Рояма се оказва един от малкото ученици, които са толкова приближени на организацията от нейното начало, чак до смъртта на Ояма през 1994 г.</p>
+          <p data-i18n-html="hist-2-p2">Рояма става известен на 25-годишна възраст, когато става шампион на 5-ия японски Киокушин турнир. На първия открит световен карате турнир през 1975 г. той продължава до историческия финал, където първото място се присъжда на Катсуаки Сато, а Рояма оставя на второ място. На следващия ден след турнира, когато няколко бойци влизат в болница заради контузии, Рояма провежда обичайната си тренировка.</p>
+          <p data-i18n-html="hist-2-p3">Никой, който познава карате Киокушин днес, не би разделил стила от неговия унищожително силен „лоу кик“. Не всеки знае, че именно Рояма прави тази техника известна. На ранните световни турнири японците чуват чужденците да викат „Low kick! Low kick!“, и тъй като произношението на „R“ в японски е близо до „L“, те чували „Ro kick! Ro kick!“ — вярвайки, че дори чужденците кръстили тази техника на Рояма.</p>
+          <p data-i18n-html="hist-2-p4">Рояма напуска този свят на 3-и август 2026 г.</p>
+        </div>
+
+        <div class="history-part">
+          <div class="history-part-title" data-i18n="hist-part3-title">Раждането на Киокушин-кан</div>
+          <p data-i18n-html="hist-3-p1">В десетилетието след смъртта на сосай Ояма, Международната Карате Организация с 12 милиона члена се разделя няколко пъти. През 2002 г. Рояма, заедно с много от неговите приятели и последователи, се отделя и създава нова организация с името Киокушин-кан.</p>
+          <p data-i18n-html="hist-3-p2">Рояма разбира, че новото ръководство е заменило важните елементи — духа на Будо, учтивостта, духа на Осу и добронамереността към хората — с глад за пари и жажда за власт. Решава да възстанови фондацията Киокушин Шогакукай на Ояма, завещана от сосая при смъртта му.</p>
+          <p data-i18n-html="hist-3-p3">В трите години след основаването, над 6 000 японски каратеки се събират в подкрепа на Киокушин-кан в 50 клона из цяла Япония. Още 25 клона са основани по света. Ежегодни турнири за цяла Япония се провеждат в Сайтама, а първият световен открит турнир по карате Киокушин-кан се провежда в Москва през септември 2005 г.</p>
+        </div>
+
+        <div class="history-part">
+          <div class="history-part-title" data-i18n="hist-part4-title">За Българска Федерация Киокушин-кан</div>
+          <p data-i18n-html="hist-4-p1">Основана през 2021 г. от едни от най-опитните и утвърдени майстори на Киокушин в България — хора, които носят традицията на стила още от първите му години у нас. След дълъг период на организационни предизвикателства и разминавания във визии, групата от ветерани решава да поеме по собствен път, водена от желанието да съхрани духа на истинския будо Киокушин.</p>
+          <p data-i18n-html="hist-4-p2">Този процес напомня на пътя, по който върви Канчо Хацуо Рояма при създаването на международната организация Киокушин-кан — стремеж към възстановяване на техническата чистота, философската дълбочина и моралните принципи, заложени от Масутацу Ояма.</p>
+          <p data-i18n-html="hist-4-p3">Днес Българска Федерация Киокушин-кан обединява клубове и инструктори от цялата страна, развива състезателна и техническа дейност, организира семинари, изпити и национални прояви, и работи за утвърждаването на Киокушин-кан като силна, последователна и честна школа в българските бойни изкуства.</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
   <!-- ============ КОНТАКТИ ============ -->
   <div class="section" id="contacts">
     <div class="section-inner">
@@ -1009,55 +1185,6 @@
     </div>
   </div>
 
-  <!-- ============ ИСТОРИЯ ============ -->
-  <div class="section" id="history">
-    <div class="section-inner">
-      <div class="section-header">
-        <div class="section-eyebrow" data-i18n="history-eyebrow">Корени и традиция</div>
-        <h2 class="section-title" data-i18n="history-title">История</h2>
-        <div class="section-rule" aria-hidden="true"></div>
-      </div>
-
-      <div class="history-timeline">
-
-        <div class="history-part">
-          <div class="history-part-title" data-i18n="hist-part1-title">Сосай Масутацу Ояма — основателят на Киокушин</div>
-          <div class="history-photo" data-i18n="hist-photo-1">Снимка: Масутацу Ояма</div>
-          <p data-i18n-html="hist-1-p1">„Сосай“ (Основател) Ояма е роден в Корея през 1923 г. и става основател на най-известния и разпространен в света стил карате. От 9-годишна възраст учи китайско Кенпо в Манчурия и по-късно практикува Джудо и бокс. Това го кара да започне да практикува окинавско карате, което в основата си служи като трамплин за създаването на негов собствен стил – Киокушин или „Върховната истина“. Когато става на 20 години Ояма вече е получил 4-ти дан по окинавско карате и също придобива 4-ти дан в Джудо.</p>
-          <p data-i18n-html="hist-1-p2">Между многото си постижения, може би най-известното е въвеждането на „тамешивари“ или чупене на камък. Ояма доказва, че чрез здрави тренировки той може да направи ръцете си мощни като чук. Тази невероятна сила той пренася директно в неговата теория на бойно карате, заключавайки, че ако някой може да чупи камъни, то също и човешките кости биха се чупили при неговите удари. Голям негов принос към карате изобщо е въвеждането и популяризирането на бойната форма в пълен контакт.</p>
-          <p data-i18n-html="hist-1-p3">Ояма печели най-големия турнир в Япония, спонсориран от окинавското Шотокан карате. Той често бива санкциониран за това, че се бие прекалено твърдо, което води до чести контузии на неговите опоненти. Все пак, Ояма вярва, че карате е бойно изкуство и без да се стигне до неговите крайности, човек никога не би разбрал истинския духовен потенциал на карате.</p>
-          <p data-i18n-html="hist-1-p4">Раздразнен от обществената опозиция срещу растящата му сила, на 23 години се оттегля в далечно място в планините с амбицията да тренира повече часове дневно отколкото прекарва в сън, за три години. През този период той тренира като удря планински дървета с голи юмруци, докато те изсъхват и умират. Повдига двойно по-голяма тежест от неговите килограми стотици пъти дневно, медитира под леденостудени водопади, а през нощта се бори с демоните на острия студ и изолацията.</p>
-          <p data-i18n-html="hist-1-p5">На 27 години, убеден, че не би могъл да намери друг боец в Япония, който да му съперничи, Ояма поставя началото на своите известни борби с бикове, за да докаже силата си. В един прочут двубой пред камера, той се борил с бик на плажа в продължение на 45 минути. Накрая бикът се изморил, а Ояма отрязал един от роговете му с неговия „шуто“.</p>
-          <p data-i18n-html="hist-1-p6">Мас Ояма открива своето първо доджо в Икебукуро, Токио на 30 години и го нарича „Ояма Доджо“. Тук той прилага всичко научено от различните стилове и създава нов стил карате, който нарича Киокушин. През 1964 г., ново доджо в Икебукуро става световния щаб на Международната Карате Организация Киокушинкайкан, която има над 12 милиона члена в 133 страни по времето, когато той си отива от този свят на 26 април 1994 г.</p>
-        </div>
-
-        <div class="history-part">
-          <div class="history-part-title" data-i18n="hist-part2-title">„Канчо“ Хацуо Рояма и Киокушин-кан</div>
-          <div class="history-photo" data-i18n="hist-photo-2">Снимка: Хацуо Рояма</div>
-          <p data-i18n-html="hist-2-p1">„Канчо“ (Председател) Хацуо Рояма е роден в Сайтама, на север от Токио, през 1948 г. Вдъхновен от бумът в популярността на известни бойци и борци, той отива в Икебукуро на 15-годишна възраст и се присъединява към легендарното „Ояма Доджо“. Рояма се оказва един от малкото ученици, които са толкова приближени на организацията от нейното начало, чак до смъртта на Ояма през 1994 г.</p>
-          <p data-i18n-html="hist-2-p2">Рояма става известен на 25-годишна възраст, когато става шампион на 5-ия японски Киокушин турнир. На първия открит световен карате турнир през 1975 г. той продължава до историческия финал, където първото място се присъжда на Катсуаки Сато, а Рояма оставя на второ място. На следващия ден след турнира, когато няколко бойци влизат в болница заради контузии, Рояма провежда обичайната си тренировка.</p>
-          <p data-i18n-html="hist-2-p3">Никой, който познава карате Киокушин днес, не би разделил стила от неговия унищожително силен „лоу кик“. Не всеки знае, че именно Рояма прави тази техника известна. На ранните световни турнири японците чуват чужденците да викат „Low kick! Low kick!“, и тъй като произношението на „R“ в японски е близо до „L“, те чували „Ro kick! Ro kick!“ — вярвайки, че дори чужденците кръстили тази техника на Рояма.</p>
-          <p data-i18n-html="hist-2-p4">Рояма напуска този свят на 3-и август 2026 г.</p>
-        </div>
-
-        <div class="history-part">
-          <div class="history-part-title" data-i18n="hist-part3-title">Раждането на Киокушин-кан</div>
-          <p data-i18n-html="hist-3-p1">В десетилетието след смъртта на сосай Ояма, Международната Карате Организация с 12 милиона члена се разделя няколко пъти. През 2002 г. Рояма, заедно с много от неговите приятели и последователи, се отделя и създава нова организация с името Киокушин-кан.</p>
-          <p data-i18n-html="hist-3-p2">Рояма разбира, че новото ръководство е заменило важните елементи — духа на Будо, учтивостта, духа на Осу и добронамереността към хората — с глад за пари и жажда за власт. Решава да възстанови фондацията Киокушин Шогакукай на Ояма, завещана от сосая при смъртта му.</p>
-          <p data-i18n-html="hist-3-p3">В трите години след основаването, над 6 000 японски каратеки се събират в подкрепа на Киокушин-кан в 50 клона из цяла Япония. Още 25 клона са основани по света. Ежегодни турнири за цяла Япония се провеждат в Сайтама, а първият световен открит турнир по карате Киокушин-кан се провежда в Москва през септември 2005 г.</p>
-        </div>
-
-        <div class="history-part">
-          <div class="history-part-title" data-i18n="hist-part4-title">За Българска Федерация Киокушин-кан</div>
-          <p data-i18n-html="hist-4-p1">Основана през 2021 г. от едни от най-опитните и утвърдени майстори на Киокушин в България — хора, които носят традицията на стила още от първите му години у нас. След дълъг период на организационни предизвикателства и разминавания във визии, групата от ветерани решава да поеме по собствен път, водена от желанието да съхрани духа на истинския будо Киокушин.</p>
-          <p data-i18n-html="hist-4-p2">Този процес напомня на пътя, по който върви Канчо Хацуо Рояма при създаването на международната организация Киокушин-кан — стремеж към възстановяване на техническата чистота, философската дълбочина и моралните принципи, заложени от Масутацу Ояма.</p>
-          <p data-i18n-html="hist-4-p3">Днес Българска Федерация Киокушин-кан обединява клубове и инструктори от цялата страна, развива състезателна и техническа дейност, организира семинари, изпити и национални прояви, и работи за утвърждаването на Киокушин-кан като силна, последователна и честна школа в българските бойни изкуства.</p>
-        </div>
-
-      </div>
-    </div>
-  </div>
-
 </main>
 
 <footer>
@@ -1074,12 +1201,16 @@
      ═══════════════════════════════════════════════════════ */
   var T = {
     'skip-link':          { bg: 'Към съдържанието', en: 'Skip to content' },
+    'logo-alt':           { bg: 'Лого на БФК', en: 'BFK logo' },
+    'lang-aria':          { bg: 'Избор на език', en: 'Language selection' },
+    'og-desc':            { bg: 'Духът на Будо. Силата на Осу. Единството на Киокушин.', en: 'The Spirit of Budo. The Strength of Osu. The Unity of Kyokushin.' },
     'nav-aria':           { bg: 'Основна навигация', en: 'Main navigation' },
 
     'nav-title-line1':    { bg: 'Българска Федерация', en: 'Bulgarian Federation' },
     'nav-title-line2':    { bg: 'Киокушин-кан',        en: 'Kyokushin-kan' },
     'nav-news':           { bg: 'Новини',   en: 'News' },
     'nav-calendar':       { bg: 'Календар', en: 'Calendar' },
+    'nav-clubs':          { bg: 'Клубове',  en: 'Clubs' },
     'nav-contacts':       { bg: 'Контакти', en: 'Contacts' },
     'nav-history':        { bg: 'История',  en: 'History' },
 
@@ -1210,6 +1341,13 @@
     'loc-assen':  { bg: 'Асеновград',   en: 'Asenovgrad' },
     'loc-dash':   { bg: '—',            en: '—' },
 
+    'clubs-eyebrow': { bg: 'Нашите клубове', en: 'Our Clubs' },
+    'clubs-title':   { bg: 'Клубове',        en: 'Clubs' },
+    'clubs-aria':    { bg: 'Списък с клубове', en: 'List of clubs' },
+    'clubs-map':     { bg: 'Виж на картата', en: 'View on map' },
+    'cal-next':      { bg: 'Следващо', en: 'Next up' },
+    'cal-nextyear':  { bg: 'Календарът за следващата година ще бъде публикуван скоро.', en: 'The calendar for next year will be published soon.' },
+
     'contacts-eyebrow':      { bg: 'Връзка с нас',   en: 'Get in Touch' },
     'contacts-title':        { bg: 'Контакти',       en: 'Contacts' },
     'contacts-office-label': { bg: 'Централен офис', en: 'Central Office' },
@@ -1301,14 +1439,30 @@
     ]}
   ];
 
+  /* Year the CALENDAR data above belongs to. Change it (and the data) for a new season. */
+  var CAL_YEAR = 2026;
+  var MONTH_IDX = { jan:0, feb:1, mar:2, apr:3, may:4, jun:5, jul:6, aug:7, sep:8, oct:9, nov:10, dec:11 };
+
+  /* '09–11' or '15' in month 'cal-month-mar' -> end-of-event Date */
+  function eventEnd(monthKey, dateStr) {
+    var mi = MONTH_IDX[monthKey.replace('cal-month-', '')];
+    var parts = dateStr.split(/[–-]/);
+    var lastDay = parseInt(parts[parts.length - 1], 10);
+    return new Date(CAL_YEAR, mi, lastDay, 23, 59, 59);
+  }
+
   function renderCalendar(lang) {
     var container = document.getElementById('calendar-grid');
     if (!container) return;
     container.innerHTML = '';
 
+    var now = new Date();
+    var nextFound = false;
+
     CALENDAR.forEach(function (block) {
       var blockEl = document.createElement('div');
       blockEl.className = 'cal-month-block';
+      var allPast = true, hasNext = false;
 
       var label = document.createElement('div');
       label.className = 'cal-month-label';
@@ -1319,8 +1473,21 @@
       grid.className = 'cal-grid';
 
       block.events.forEach(function (ev) {
+        var past = eventEnd(block.month, ev.date) < now;
+        var isNext = !past && !nextFound;
+        if (isNext) { nextFound = true; hasNext = true; }
+        if (!past) allPast = false;
+
         var card = document.createElement('article');
-        card.className = 'cal-card' + (ev.highlight ? ' is-highlight' : '');
+        card.className = 'cal-card' + (ev.highlight ? ' is-highlight' : '') +
+          (past ? ' is-past' : '') + (isNext ? ' is-next' : '');
+
+        if (isNext) {
+          var badge = document.createElement('div');
+          badge.className = 'cal-badge';
+          badge.textContent = T['cal-next'][lang];
+          card.appendChild(badge);
+        }
 
         var top = document.createElement('div');
         top.className = 'cal-card-top';
@@ -1351,18 +1518,138 @@
       });
 
       blockEl.appendChild(grid);
+      if (allPast) blockEl.classList.add('is-past');
+      if (hasNext) blockEl.classList.add('has-next');
       container.appendChild(blockEl);
+    });
+
+    if (!nextFound) {
+      var note = document.createElement('p');
+      note.className = 'cal-note';
+      note.textContent = T['cal-nextyear'][lang];
+      container.appendChild(note);
+    }
+  }
+
+  /* Scroll the calendar to the month with the next upcoming event */
+  function scrollToNextCalendar(instant) {
+    var behavior = instant ? 'auto' : 'smooth';
+    var target = document.querySelector('#calendar .cal-month-block.has-next');
+    if (!target) { window.scrollTo({ top: 0, behavior: behavior }); return; }
+    var navH = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--nav-h'), 10) || 0;
+    /* offsetTop ignores the section's fade-in transform, so the target is exact */
+    var y = 0, el = target;
+    while (el) { y += el.offsetTop; el = el.offsetParent; }
+    var top = y - navH - 12;
+    window.scrollTo({ top: Math.max(0, top), behavior: behavior });
+  }
+
+  /* ═══════════════════════════════════════════════════════
+     CLUBS DATA
+     ═══════════════════════════════════════════════════════ */
+  var CLUBS = [
+    { name: { bg: 'СКК Киокушин – Ямбол', en: 'SKK Kyokushin – Yambol' },
+      city: { bg: 'Ямбол', en: 'Yambol' },
+      person: { bg: 'Георги Господинов Георгиев', en: 'Georgi Gospodinov Georgiev' },
+      phone: '+359888859088', phoneText: '0888 859 088' },
+
+    { name: { bg: 'СКК Киокушин – Габрово', en: 'SKK Kyokushin – Gabrovo' },
+      city: { bg: 'Габрово', en: 'Gabrovo' },
+      person: { bg: 'Андреян Цвятков Иванов', en: 'Andreyan Tsvyatkov Ivanov' },
+      phone: '+359888604251', phoneText: '0888 604 251' },
+
+    { name: { bg: 'СКК Киокушин – Павликени', en: 'SKK Kyokushin – Pavlikeni' },
+      city: { bg: 'Павликени', en: 'Pavlikeni' },
+      person: { bg: 'Боян Трифонов Ангелов', en: 'Boyan Trifonov Angelov' },
+      phone: '+359888621786', phoneText: '0888 621 786' },
+
+    { name: { bg: 'СК Фудо Шин Несебър', en: 'SK Fudo Shin Nesebar' },
+      city: { bg: 'Несебър', en: 'Nesebar' },
+      person: { bg: 'Тихомир Великов Петров', en: 'Tihomir Velikov Petrov' },
+      phone: '+359899976181', phoneText: '0899 976 181' },
+
+    { name: { bg: 'Спортен клуб Самурай', en: 'Sports Club Samurai' },
+      person: { bg: 'Николай Вълчев Рачев', en: 'Nikolay Valchev Rachev' },
+      phone: '+359888825629', phoneText: '0888 825 629' },
+
+    { name: { bg: 'Спортен клуб Ипон – Русе', en: 'Sports Club Ippon – Ruse' },
+      city: { bg: 'Русе', en: 'Ruse' },
+      person: { bg: 'Мирослав Здравков Барбов', en: 'Miroslav Zdravkov Barbov' },
+      phone: '+359898318254', phoneText: '0898 318 254' },
+
+    { name: { bg: 'СКК Драгон Доджо – Асеновград', en: 'SKK Dragon Dojo – Asenovgrad' },
+      city: { bg: 'Асеновград', en: 'Asenovgrad' },
+      person: { bg: 'Свилен Биков', en: 'Svilen Bikov' },
+      addr: { bg: 'ул. „Изложение“ 1, ет. 3', en: '1 Izlozhenie St., Floor 3' } },
+
+    { name: { bg: 'СКК Феникс-Люлин', en: 'SKK Phoenix-Lyulin' },
+      city: { bg: 'София', en: 'Sofia' },
+      person: { bg: 'Румяна Янъкова', en: 'Rumyana Yankova' },
+      addr: { bg: 'ж.к. „Люлин Център“, ул. „Добри Немиров“ 5, Люлин Плаза, ет. 2',
+              en: 'Lyulin Center, 5 Dobri Nemirov St., Lyulin Plaza, Floor 2' },
+      phone: '+359877980967', phoneText: '087 798 0967' }
+  ];
+
+  function renderClubs(lang) {
+    var container = document.getElementById('clubs-grid');
+    if (!container) return;
+    container.innerHTML = '';
+
+    function add(card, tag, cls, text) {
+      var el = document.createElement(tag);
+      el.className = cls;
+      el.textContent = text;
+      card.appendChild(el);
+      return el;
+    }
+
+    CLUBS.forEach(function (c) {
+      var card = document.createElement('article');
+      card.className = 'club-card';
+
+      if (c.city) add(card, 'div', 'club-city', c.city[lang]);
+      add(card, 'h3', 'club-name', c.name[lang]);
+      add(card, 'div', 'club-person', c.person[lang]);
+      if (c.addr) {
+        add(card, 'div', 'club-addr', c.addr[lang]);
+        var map = add(card, 'a', 'club-map', '↗ ' + T['clubs-map'][lang]);
+        var q = c.addr.bg + (c.city ? ', ' + c.city.bg : '') + ', България';
+        map.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
+        map.target = '_blank';
+        map.rel = 'noopener noreferrer';
+      }
+
+      if (c.phone) {
+        var a = add(card, 'a', 'club-phone', c.phoneText);
+        a.href = 'tel:' + c.phone;
+      }
+      container.appendChild(card);
     });
   }
 
   /* ═══════════════════════════════════════════════════════
      NAVIGATION
      ═══════════════════════════════════════════════════════ */
-  var VALID_SECTIONS = ['news', 'calendar', 'contacts', 'history'];
+  var VALID_SECTIONS = ['news', 'calendar', 'clubs', 'contacts', 'history'];
+
+  var currentView = 'home';
+
+  /* <title> = "Section – Federation name" (or just the name on the home screen) */
+  function updateTitle() {
+    var lang = (typeof currentLang !== 'undefined') ? currentLang : 'bg';
+    var base = lang === 'en' ? 'Bulgarian Kyokushin-kan Federation' : 'Българска Федерация Киокушин-кан';
+    var t = base;
+    if (VALID_SECTIONS.indexOf(currentView) !== -1 && T['nav-' + currentView]) {
+      t = T['nav-' + currentView][lang] + ' – ' + base;
+    }
+    document.title = t;
+  }
 
   function showView(view) {
     var hero = document.getElementById('hero');
     var isHome = !view || view === 'home' || VALID_SECTIONS.indexOf(view) === -1;
+    currentView = isHome ? 'home' : view;
+    updateTitle();
 
     hero.style.display = isHome ? '' : 'none';
 
@@ -1377,13 +1664,16 @@
       else a.removeAttribute('aria-current');
     });
 
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (view === 'calendar') scrollToNextCalendar();
+    else window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
+  /* pushState so the browser Back button steps between sections */
   function openSection(id) {
     showView(id);
-    if (history.replaceState) {
-      history.replaceState(null, '', '#' + id);
+    if (location.hash === '#' + id) return;
+    if (history.pushState) {
+      history.pushState(null, '', '#' + id);
     } else {
       location.hash = id;
     }
@@ -1391,8 +1681,9 @@
 
   function goHome() {
     showView('home');
-    if (history.replaceState) {
-      history.replaceState(null, '', location.pathname + location.search);
+    if (!location.hash) return;
+    if (history.pushState) {
+      history.pushState(null, '', location.pathname + location.search);
     } else {
       location.hash = '';
     }
@@ -1470,6 +1761,14 @@
       if (entry && entry[lang] !== undefined) el.innerHTML = entry[lang];
     });
 
+    document.querySelectorAll('[data-i18n-alt]').forEach(function (el) {
+      var entry = T[el.getAttribute('data-i18n-alt')];
+      if (entry && entry[lang] !== undefined) el.setAttribute('alt', entry[lang]);
+    });
+
+    var ogDesc = document.querySelector('meta[property="og:description"]');
+    if (ogDesc) ogDesc.setAttribute('content', T['og-desc'][lang]);
+
     document.querySelectorAll('[data-i18n-aria]').forEach(function (el) {
       var key = el.getAttribute('data-i18n-aria');
       var entry = T[key];
@@ -1477,20 +1776,21 @@
     });
 
     /* Update <title> and meta description */
-    var titleEl = document.querySelector('title');
-    if (titleEl) {
-      titleEl.textContent = lang === 'en'
-        ? 'Bulgarian Kyokushin-kan Federation'
-        : 'Българска Федерация Киокушин-кан';
-    }
+    updateTitle();
     var metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) {
       metaDesc.setAttribute('content', lang === 'en'
-        ? 'Official website of the Bulgarian Kyokushin-kan Federation — news, sports calendar, contacts and federation history.'
-        : 'Официален сайт на Българска Федерация Киокушин-кан — новини, спортен календар, контакти и история на федерацията.');
+        ? 'Official website of the Bulgarian Kyokushin-kan Federation — news, sports calendar, clubs, contacts and federation history.'
+        : 'Официален сайт на Българска Федерация Киокушин-кан — новини, спортен календар, клубове, контакти и история на федерацията.');
     }
 
     document.documentElement.lang = lang;
+
+    /* Calendar title/aria use CAL_YEAR */
+    var calTitle = document.querySelector('[data-i18n="cal-title"]');
+    if (calTitle) calTitle.textContent = T['cal-title'][lang].replace('2026', CAL_YEAR);
+    var calGrid = document.getElementById('calendar-grid');
+    if (calGrid) calGrid.setAttribute('aria-label', (lang === 'en' ? 'Sports calendar ' : 'Спортен календар ') + CAL_YEAR);
 
     /* Buttons */
     var btnBG = document.getElementById('btnBG');
@@ -1504,8 +1804,9 @@
       btnEN.setAttribute('aria-pressed', lang === 'en' ? 'true' : 'false');
     }
 
-    /* Re-render calendar (built from data) */
+    /* Re-render calendar and clubs (built from data) */
     renderCalendar(lang);
+    renderClubs(lang);
   }
 
   function setLang(lang) {
@@ -1517,6 +1818,25 @@
      INIT
      ═══════════════════════════════════════════════════════ */
   document.addEventListener('DOMContentLoaded', function () {
+
+    /* Keep --nav-h in sync with the real (wrapping) nav height */
+    var navEl = document.getElementById('sitenav');
+    function syncNavH() {
+      if (!navEl) return;
+      var root = document.documentElement;
+      root.style.removeProperty('--nav-h');          /* measure against the CSS default */
+      root.style.setProperty('--nav-h', navEl.offsetHeight + 'px');
+    }
+    syncNavH();
+    window.addEventListener('resize', syncNavH);
+    window.addEventListener('load', function () {
+      syncNavH();
+      /* A #hash deep-link makes the browser jump before the nav height is known; start at the top */
+      var h0 = (location.hash || '').replace('#', '');
+      if (h0 === 'calendar') scrollToNextCalendar(true);
+      else if (VALID_SECTIONS.indexOf(h0) !== -1) window.scrollTo({ top: 0, behavior: 'auto' });
+    });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(syncNavH);
 
     /* Nav menu clicks */
     document.querySelectorAll('#navmenu a[data-s]').forEach(function (a) {
@@ -1556,15 +1876,13 @@
     /* Apply language (also renders calendar) */
     applyLang(initialLang);
 
-    /* Browser back / forward */
-    window.addEventListener('hashchange', function () {
+    /* Browser back / forward / manual hash edit */
+    function route() {
       var h = (location.hash || '').replace('#', '');
-      if (VALID_SECTIONS.indexOf(h) !== -1) {
-        showView(h);
-      } else {
-        showView('home');
-      }
-    });
+      showView(VALID_SECTIONS.indexOf(h) !== -1 ? h : 'home');
+    }
+    window.addEventListener('hashchange', route);
+    window.addEventListener('popstate', route);
   });
 </script>
 </body>
